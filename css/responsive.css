@@ -1,0 +1,26 @@
+@media (max-height:800px) and (min-width:901px){
+  .resource-bar{padding-block:var(--s2)}
+  .card{padding:var(--s3)}
+  .kingdom-panel{padding:0;min-height:0}
+}
+@media (max-width:900px){
+  .game{height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"top" "res" "stage";padding-bottom:140px}
+  .stage{overflow:visible}
+  .nav{position:fixed;z-index:10;left:0;right:0;bottom:0;flex-direction:row;background:var(--bg-2);border:0;border-top:1px solid var(--line);padding:var(--s1) var(--s1) calc(var(--s1) + env(safe-area-inset-bottom))}
+  .nav-item{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:var(--s1);text-align:center;font-size:.65rem;line-height:1.2}
+  .next-month{position:fixed;z-index:10;left:var(--s3);right:var(--s3);bottom:calc(68px + env(safe-area-inset-bottom));margin:0;min-width:0;justify-self:stretch;width:calc(100% - 24px)}
+  .dashboard,.map-layout{grid-template-columns:minmax(0,1fr);height:auto}
+  .kingdom-art{flex:none;aspect-ratio:16/9;height:auto}
+  .side{overflow:visible}
+}
+@media (max-width:600px){
+  .brand span,.save-indicator{display:none}
+  .topbar{padding:var(--s2);gap:var(--s2)}
+  .reign{gap:var(--s1);flex-direction:column;font-size:.8rem}
+  .reign .badge{display:none}
+  .top-actions{gap:var(--s1)}
+  .icon-btn{width:36px;height:36px}
+  .resource-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);padding:var(--s2)}
+  .stage{padding:var(--s2)}
+  .kingdom-meters{gap:var(--s2);padding:var(--s3) var(--s2)}
+}

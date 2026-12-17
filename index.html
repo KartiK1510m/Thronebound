@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14141a">
+<title>THRONEBOUND</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></symbol><symbol id="i-food" viewBox="0 0 24 24"><path d="M12 21V8M12 8c0-3 2-5 2-5s1 3-2 5Zm0 5c4 0 6-4 6-4s-5-1-6 4Zm0 0c-4 0-6-4-6-4s5-1 6 4Zm0 5c4 0 6-4 6-4s-5-1-6 4Zm0 0c-4 0-6-4-6-4s5-1 6 4Z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 6a3 3 0 0 1 0 6M18 15c2 1 3 3 3 5"/></symbol><symbol id="i-army" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-4 8-8 9-4-1-8-4-8-9V6Z"/><path d="M12 7v10M8 11h8"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18h18M4 15 3 6l5 4 4-6 4 6 5-4-1 9Z"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2ZM9 4v14M15 6v14"/></symbol><symbol id="i-build" viewBox="0 0 24 24"><path d="M4 21V9l2 0V6h3v3h2V6h2v3h2V6h3v3h2v12ZM10 21v-5h4v5"/></symbol><symbol id="i-sword" viewBox="0 0 24 24"><path d="M19 3h2v2L10 16l-2-2ZM5 13l6 6M7 17l-4 4"/></symbol><symbol id="i-dove" viewBox="0 0 24 24"><path d="M7 11 3 7h8l3 5 4-5 3 2-3 2c0 6-4 8-9 8H4l5-4"/></symbol><symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h10v1a2 2 0 0 0 4 0M7 4v12M10 8h5M10 12h5"/></symbol><symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9ZM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9ZM16 9l5 6M21 9l-5 6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5ZM8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol></svg>
+
+<main id="screen-title" class="title-screen">
+  <div class="title-card fade-in">
+    <div class="title-crest"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg></div>
+    <h1>THRONEBOUND</h1>
+    <p class="tagline">Every Crown Has a Price.</p>
+    <div class="title-actions">
+      <button class="btn btn-primary" data-action="new-reign">New Reign</button>
+      <button class="btn" data-action="continue" id="btn-continue" disabled>Continue Reign</button>
+      <button class="btn btn-ghost" data-action="how-to">How to Play</button>
+    </div>
+  </div>
+</main>
+
+<div id="screen-game" class="game" hidden>
+  <header class="topbar">
+    <div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg><span>THRONEBOUND</span></div>
+    <div class="reign"><strong id="kingdom-name">Mahlhar</strong><span id="game-date">Year 1 · January</span><span class="badge" id="kingdom-status">Struggling</span></div>
+    <div class="top-actions">
+      <span id="save-indicator" class="save-indicator">Not saved</span>
+      <button class="icon-btn" data-action="save" aria-label="Save game"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button>
+      <button class="icon-btn" data-action="mute" aria-label="Mute sound" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
+      <button class="icon-btn" data-action="menu" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <div class="resource-bar"><button class="resource" data-action="resource" data-res="gold" data-tip="Taxes and trade fill the treasury."><svg class="icon" aria-hidden="true"><use href="#i-gold"/></svg><span class="resource-label">Gold</span><strong id="res-gold">1,000</strong><small id="delta-gold" class="delta"></small></button><button class="resource" data-action="resource" data-res="food" data-tip="Your people eat every month."><svg class="icon" aria-hidden="true"><use href="#i-food"/></svg><span class="resource-label">Food</span><strong id="res-food">500</strong><small id="delta-food" class="delta"></small></button><button class="resource" data-action="resource" data-res="people" data-tip="More people pay more tax and eat more food."><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span class="resource-label">Population</span><strong id="res-people">500</strong><small id="delta-people" class="delta"></small></button><button class="resource" data-action="resource" data-res="army" data-tip="Strength for defence and conquest."><svg class="icon" aria-hidden="true"><use href="#i-army"/></svg><span class="resource-label">Army</span><strong id="res-army">100</strong><small id="delta-army" class="delta"></small></button></div>
+
+  <nav class="nav" aria-label="Primary"><button class="nav-item is-active" data-action="view" data-view="kingdom" aria-current=page><svg class="icon" aria-hidden="true"><use href="#i-crown"/></svg><span>Kingdom</span></button><button class="nav-item" data-action="view" data-view="map"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><span>World Map</span></button><button class="nav-item" data-action="view" data-view="buildings"><svg class="icon" aria-hidden="true"><use href="#i-build"/></svg><span>Buildings</span></button><button class="nav-item" data-action="view" data-view="military"><svg class="icon" aria-hidden="true"><use href="#i-sword"/></svg><span>Military</span></button><button class="nav-item" data-action="view" data-view="diplomacy"><svg class="icon" aria-hidden="true"><use href="#i-dove"/></svg><span>Diplomacy</span></button><button class="nav-item" data-action="view" data-view="chronicle"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg><span>Quests & Chronicle</span></button></nav>
+
+  <div class="stage">
+    <section class="view dashboard" id="view-kingdom" aria-label="Kingdom">
+      <div class="kingdom-panel card">
+        <svg class="kingdom-art" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The castle of Eldoria at dusk">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f2e"/><stop offset="1" stop-color="#8a5a3c"/></linearGradient></defs>
+<rect width="800" height="340" fill="url(#sky)"/><circle cx="640" cy="80" r="34" fill="#e8cf94" opacity=".85"/>
+<path d="M0 220L110 110L190 190L290 90L420 220L560 100L660 190L730 130L800 200V340H0Z" fill="#2c2a35"/>
+<path d="M0 250Q180 180 400 215T800 235V340H0Z" fill="#232a22"/>
+<g class="castle"><rect x="300" y="120" width="44" height="110"/><path d="M294 120L322.0 78L350 120Z" class="roof"/><path d="M322.0 78v-20l18 6-18 6" class="flag"/><rect x="318.0" y="142" width="8" height="14" class="window"/><rect x="456" y="120" width="44" height="110"/><path d="M450 120L478.0 78L506 120Z" class="roof"/><path d="M478.0 78v-20l18 6-18 6" class="flag"/><rect x="474.0" y="142" width="8" height="14" class="window"/><rect x="372" y="78" width="56" height="152"/><path d="M366 78L400.0 36L434 78Z" class="roof"/><path d="M400.0 36v-20l18 6-18 6" class="flag"/><rect x="396.0" y="100" width="8" height="14" class="window"/><rect x="340" y="184" width="120" height="46"/><rect x="344" y="174" width="12" height="12"/><rect x="366" y="174" width="12" height="12"/><rect x="388" y="174" width="12" height="12"/><rect x="410" y="174" width="12" height="12"/><rect x="432" y="174" width="12" height="12"/><path d="M386 230v-20a14 14 0 0 1 28 0v20Z" class="window"/></g>
+<path d="M0 285Q220 240 430 275T800 265V340H0Z" fill="#1a1f19"/>
+<g class="village"><g transform="translate(150 238)"><rect width="34" height="22"/><path d="M-5 0L17 -17L39 0Z" class="roof"/><rect x="13" y="8" width="7" height="14" class="window"/></g><g transform="translate(196 252)"><rect width="34" height="22"/><path d="M-5 0L17 -17L39 0Z" class="roof"/><rect x="13" y="8" width="7" height="14" class="window"/></g><g transform="translate(240 236)"><rect width="34" height="22"/><path d="M-5 0L17 -17L39 0Z" class="roof"/><rect x="13" y="8" width="7" height="14" class="window"/></g><g transform="translate(530 244)"><rect width="34" height="22"/><path d="M-5 0L17 -17L39 0Z" class="roof"/><rect x="13" y="8" width="7" height="14" class="window"/></g><g transform="translate(578 232)"><rect width="34" height="22"/><path d="M-5 0L17 -17L39 0Z" class="roof"/><rect x="13" y="8" width="7" height="14" class="window"/></g><g transform="translate(618 256)"><rect width="34" height="22"/><path d="M-5 0L17 -17L39 0Z" class="roof"/><rect x="13" y="8" width="7" height="14" class="window"/></g></g>
+<path d="M400 232C380 265 450 285 410 340" fill="none" stroke="#6d5a3d" stroke-width="10" opacity=".6"/></svg>
+        <div class="kingdom-meters">
+          <div class="meter"><span>Happiness</span><b id="val-happiness">65</b><div class="progress"><i id="bar-happiness" style="width:65%"></i></div></div>
+          <div class="meter"><span>Stability</span><b id="val-stability">70</b><div class="progress"><i id="bar-stability" style="width:70%"></i></div></div>
+          <div class="meter"><span>Era</span><b id="val-era">I</b><small id="era-name">The Forgotten Crown</small></div>
+        </div>
+      </div>
+      <aside class="side">
+        <article class="card parchment council" id="council">
+          <h3>Royal Council</h3>
+          <div id="council-body"><p>Sire, the old king has left a thin treasury and a weak army. The council awaits your first command.</p></div>
+        </article>
+        <article class="card" id="quest-panel">
+          <h3>Objectives</h3>
+          <div id="quest-list">
+            <div class="quest-card"><span>Collect 1,500 gold</span><b>1,000 / 1,500</b><div class="progress"><i style="width:66%"></i></div></div>
+          </div>
+        </article>
+      </aside>
+    </section>
+    <section class="view" id="view-map" aria-label="World Map" hidden><h2>World Map</h2><div class="view-root" id="root-map"><p class="empty">This chamber is still being built.</p></div></section><section class="view" id="view-buildings" aria-label="Buildings" hidden><h2>Buildings</h2><div class="view-root" id="root-buildings"><p class="empty">This chamber is still being built.</p></div></section><section class="view" id="view-military" aria-label="Military" hidden><h2>Military</h2><div class="view-root" id="root-military"><p class="empty">This chamber is still being built.</p></div></section><section class="view" id="view-diplomacy" aria-label="Diplomacy" hidden><h2>Diplomacy</h2><div class="view-root" id="root-diplomacy"><p class="empty">This chamber is still being built.</p></div></section><section class="view" id="view-chronicle" aria-label="Quests & Chronicle" hidden><h2>Quests & Chronicle</h2><div class="view-root" id="root-chronicle"><p class="empty">This chamber is still being built.</p></div></section>
+  </div>
+
+  <button class="btn btn-primary next-month" data-action="next-month" id="btn-next">Next Month</button>
+</div>
+
+<div class="drawer" id="drawer" hidden><div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <header><h2 id="drawer-title"></h2><button class="icon-btn" data-action="close" aria-label="Close">&times;</button></header>
+  <div id="drawer-body"></div>
+</div></div>
+
+<div class="modal" id="modal" hidden><div class="modal-box parchment" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <h2 id="modal-title"></h2><div id="modal-body"></div>
+  <div class="modal-actions" id="modal-actions"><button class="btn btn-primary" data-action="close">Close</button></div>
+</div></div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<noscript><p class="noscript">THRONEBOUND needs JavaScript.</p></noscript>
+<script src="js/gameState.js"></script>
+<script src="js/gameEngine.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

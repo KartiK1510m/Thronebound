@@ -1,0 +1,17 @@
+/* World map: ownership differs by outline style as well as colour */
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:var(--s4)}
+.world-map{width:100%;height:auto;max-height:68vh;background:#1d3040;border:1px solid var(--gold-dim);border-radius:var(--radius);touch-action:manipulation}
+.territory{cursor:pointer;stroke:#14141a;stroke-width:2;transition:filter var(--speed),fill .4s}
+.territory:hover,.territory:focus-visible{filter:brightness(1.2);outline:none}
+.territory.player{fill:#a88638;stroke:var(--gold-light);stroke-width:3}
+.territory.friendly{fill:#41705f;stroke:#a5d4c0;stroke-dasharray:8 4}
+.territory.neutral{fill:#66625a}
+.territory.enemy{fill:#85392f;stroke:#f0a99c;stroke-dasharray:3 3}
+.territory.is-selected{stroke:#fff;stroke-width:4;stroke-dasharray:none}
+.territory-label{fill:#fff;font:600 13px var(--font-head);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#000;stroke-width:3px}
+.map-legend{display:flex;flex-wrap:wrap;gap:var(--s4);margin-top:var(--s2);font-size:.8rem;color:var(--muted)}
+.swatch{display:inline-block;width:14px;height:14px;margin-right:var(--s1);vertical-align:-2px;border:2px solid}
+.swatch.player{background:#a88638;border-color:var(--gold-light)}
+.swatch.friendly{background:#41705f;border-color:#a5d4c0;border-style:dashed}
+.swatch.neutral{background:#66625a;border-color:#14141a}
+.swatch.enemy{background:#85392f;border-color:#f0a99c;border-style:dotted}
