@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   const TB = window.TB;
-  const PIPELINE = ['economy', 'buildings', 'research', 'population', 'military',
-    'diplomacy', 'ai', 'events', 'quests', 'achievements', 'chronicle'];
+  const PIPELINE = ['economy', 'research', 'population', 'military',
+    'ai', 'events', 'quests', 'achievements', 'chronicle'];
   const CHRONICLE_LIMIT = 200;
 
   const snapshot = (s) => Object.assign({}, s.resources, {
@@ -28,9 +28,7 @@
   TB.engine = {
     start(state) {
       TB.state = state;
-      PIPELINE.forEach((name) => {
-        if (TB[name] && TB[name].init) TB[name].init(state);
-      });
+      ['territories', 'diplomacy'].forEach((name) => TB[name].init(state));
       TB.bus.emit('state:changed', state);
     },
 
@@ -64,6 +62,7 @@
       }
       const s = TB.state;
       const before = snapshot(s);
+      s.monthly = {};
       s.turn += 1;
       s.month = (s.month + 1) % 12;
       if (s.month === 0) s.year += 1;
